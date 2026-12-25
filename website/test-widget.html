@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyMate Widget Embed Test</title>
+    <style>
+      /*
+       * Intentional host-page styles to verify that Shadow DOM
+       * isolates the StudyMate widget from aggressive site CSS.
+       */
+      body {
+        margin: 0;
+        padding: 40px 24px;
+        font-family: Georgia, serif;
+        background: #f1f5f9;
+        color: #1e293b;
+        line-height: 1.7;
+      }
+
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 32px;
+        border-radius: 12px;
+        border: 1px solid #cbd5e1;
+      }
+
+      h1 {
+        margin-top: 0;
+        color: #0f766e;
+      }
+
+      h2 {
+        color: #b91c1c;
+        font-size: 28px;
+      }
+
+      button {
+        background: #dc2626;
+        color: #fef08a;
+        border: 2px solid #7f1d1d;
+        padding: 12px 24px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      input,
+      textarea {
+        border: 3px dashed #ea580c;
+        padding: 10px 14px;
+        font-family: 'Courier New', monospace;
+        width: 260px;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin-top: 20px;
+      }
+
+      .note {
+        margin-top: 20px;
+        padding: 12px 16px;
+        border-left: 4px solid #7c3aed;
+        background: #f5f3ff;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 14px;
+      }
+
+      code {
+        background: #e2e8f0;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Ordinary Host Website (Widget Live Test)</h1>
+      <p>
+        This plain HTML page does <strong>not</strong> load React, React DOM, or
+        Tailwind CSS. It embeds the StudyMate chatbot using a single script tag:
+      </p>
+      <pre>&lt;script
+  src="./dist/widget.js"
+  data-api-url="http://127.0.0.1:8000"
+  data-widget-key="pub_local_test_key"&gt;
+&lt;/script&gt;</pre>
+
+      <h2>Host Page Style Checks</h2>
+      <p>
+        The red button, dashed orange input, and serif typography below belong
+        to the host page. The StudyMate floating button and panel at the
+        bottom-right should remain white and purple, unaffected by these rules.
+      </p>
+
+      <div class="controls">
+        <button type="button" onclick="alert('Host button clicked!')">
+          Host Red Button
+        </button>
+        <input type="text" placeholder="Host dashed input" />
+      </div>
+
+      <div class="note">
+        <strong>Local testing tip:</strong> Serve this page over HTTP at
+        <code>http://localhost:4173/test-widget.html</code> (not
+        <code>file://</code>) and run FastAPI with
+        <code>CORS_ORIGINS=http://localhost:4173</code> and
+        <code>WIDGET_CLIENTS_JSON</code> allowing
+        <code>pub_local_test_key</code> from
+        <code>http://localhost:4173</code>.
+      </div>
+    </main>
+
+    <script
+      src="./dist/widget.js"
+      data-api-url="http://127.0.0.1:8000"
+      data-widget-key="pub_local_test_key"
+    ></script>
+  </body>
+</html>

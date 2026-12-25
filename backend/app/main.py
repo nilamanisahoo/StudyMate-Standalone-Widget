@@ -7,6 +7,7 @@ from slowapi.middleware import SlowAPIMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from .api.upload import router as upload_router
 from .api.ask import router as ask_router
+from .api.widget import router as widget_router
 from .api.dependencies import limiter
 from .security.security_headers import SecurityHeadersMiddleware
 
@@ -48,6 +49,7 @@ app.add_middleware(
     allow_headers=[
         "Authorization",
         "Content-Type",
+        "X-Widget-Key",
     ],
 )
 
@@ -70,6 +72,7 @@ app.add_middleware(SlowAPIMiddleware)
 app.include_router(ask_router)
 app.include_router(upload_router)
 app.include_router(conversations_router)
+app.include_router(widget_router)
 
 # Home endpoint.
 @app.get("/")
